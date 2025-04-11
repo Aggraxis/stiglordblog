@@ -1,0 +1,15 @@
+site_name: The STIGLord Blog
+site_description: I'm a big blog now!
+site_url: https://www.stiglord.com
+
+theme:
+  name: material
+  palette:
+    scheme: slate
+    primary: black
+
+plugins:
+  - blog:
+      blog_dir: .
+  - search
+
