@@ -11,5 +11,7 @@ theme:
 plugins:
   - blog:
       blog_dir: .
+      authors: true
+      blog_toc: true
   - search
 

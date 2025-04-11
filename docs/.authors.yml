@@ -1,7 +1,7 @@
 authors:
-  <author>:
+  aggraxis:
     name: Paul A. Maconi, Jr.  # Author name
-    description: I live here! # Author description
+    description: Exhausted System Administrator # Author description
     avatar: /assets/moi.jpg     # Author avatar
     slug: aggraxis           # Author profile slug
     url: https://www.stiglord.com            # Author website URL

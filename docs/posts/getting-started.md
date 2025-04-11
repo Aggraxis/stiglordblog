@@ -1,11 +1,15 @@
 ---
 date:
   created: 2023-09-01
+authors:
+  - aggraxis  
 ---
 
 # STIGLord Begins
 
 I would have loved to kick things off with a technical deep dive, but I'm waiting on some things to simmer in the background. Instead, I'm going to give you some of the history that drives my thought processes. When I joined my current team back in 2017 I felt like I had finally arrived, even though I was frantically teaching myself all of the ins and outs of the technology, policies, and processes present at my new workplace. The position was pitched to me as becoming the "virtualization guy" on the core infrastructure team. I had been a "network guy" for an ISP for about 7 years (and loved what I did). Then, I spent the next 7 in the world of Government acquisitions. (Business and regulatory hell, how lovely!) Still, I was excited to be somewhere new. Besides, how much could there possibly be to learn?
+
+<!-- more -->
 
 Then reality settled in. The chief administrator was in the process of molting into The Overlord over the entire team supporting the lab and its associated testbeds. There was another administrator who was young, but gifted beyond normal human means. (Seriously, the man is way beyond the casual definition of smart.) Unfortunately, he was away finishing his Master's degree. I wouldn't meet him face to face until months, maybe year later. We had people who handled things like patching, antivirus, network stuff, hardware support, compliance paperwork, management, etc. Thank goodness for all of my new friends, too, because I had to learn. Fast. 
 

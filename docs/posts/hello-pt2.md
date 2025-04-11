@@ -1,11 +1,15 @@
 ---
 date:
   created: 2023-08-24
+authors:
+  - aggraxis
 ---
 
 # Hello? Is this thing on?
 
 I was starting to think I would never get to this point! Welcome to my pet project, The STIGLord Blog! If you know what STIGs are, you probably know where I'm eventually going with all of this. Like some of you, I'm hurting for affordable CEPs, so I'm milking one of the options available to us: blogging and technical papers. (There is no way I am cranking out a book.)
+
+<!-- more -->
 
 A quick note about the Defense Information Systems Agency and STIGs: DISA cranks out the STIGs. They also cause a significant amount of the grey hair and wrinkles I have accumulated over the years. This site is in no way endorsed by DISA.
 
