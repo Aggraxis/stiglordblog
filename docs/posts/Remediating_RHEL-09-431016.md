@@ -13,7 +13,7 @@ I get a lot of questions about how to remediate RHEL-09-431016. People report is
 
 As a bonus, I'm also sharing some of our SELINUX policy modules. These might not be necessary now, but they were at the time that we built our compliance automation products.
 
-Related pre-reading: https://relativkreativ.at/articles/how-to-compile-a-selinux-policy-package
+Related pre-reading: [Compiling selinux policy packages](https://relativkreativ.at/articles/how-to-compile-a-selinux-policy-package)
 
 First, we are going to need to generate a series of selinux modules to distribute to our hosts. We "pre-bake" these and include the files in our code repository. Each of these items represents something we noticed was 'broken' or generating noise in our logs.
 
