@@ -11,6 +11,9 @@ The big overall push in this revision seems to be a focus on the crypto-policies
 
 Also, after having tried to post this to /r/redhat 3 different times, I have decided that the next quartely update will be my final attempt to contribute this information to the Reddit community. You can always come read it here. It's not like there are any ads or anything.
 
+<!-- more -->
+
+
 ## Added Rules
 
 - RHEL-08-010015 - RHEL 8 must have the crypto-policies package installed.
