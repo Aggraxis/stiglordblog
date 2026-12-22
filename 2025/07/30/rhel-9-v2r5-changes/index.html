@@ -1,0 +1,783 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="I'm a big blog now!">
+      
+      
+      
+        <link rel="canonical" href="https://www.stiglord.com/2025/07/30/rhel-9-v2r5-changes/">
+      
+      
+        <link rel="prev" href="../../../06/16/remediating-rhel-09-431016/">
+      
+      
+        <link rel="next" href="../../../../2026/02/05/rhel-9-v2r7-changes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>RHEL 9 V2R5 Changes - The STIGLord Blog</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rhel-9-v2r5-changes" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="The STIGLord Blog" class="md-header__button md-logo" aria-label="The STIGLord Blog" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The STIGLord Blog
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              RHEL 9 V2R5 Changes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="The STIGLord Blog" class="md-nav__button md-logo" aria-label="The STIGLord Blog" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    The STIGLord Blog
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The STIGLord Blog!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Archive
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Archive
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2025/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2025
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2023/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2023
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#added-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added Rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#removed-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removed Rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rule-id-changes-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rule ID Changes Only
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rule-id-and-check-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rule ID and Check Changes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Rule ID and Check Changes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#auditrules-check-text-changes-that-introduce-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit.rules Check Text Changes That Introduce Errors
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fix-text-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fix Text Changes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fix Text Changes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fix-changes-involving-sysctl-configurations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fix Changes Involving sysctl Configurations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+  <div class="md-content md-content--post" data-md-component="content">
+    <div class="md-sidebar md-sidebar--post" data-md-component="sidebar" data-md-type="navigation">
+      <div class="md-sidebar__scrollwrap">
+        <div class="md-sidebar__inner md-post">
+          <nav class="md-nav md-nav--primary">
+            <div class="md-post__back">
+              <div class="md-nav__title md-nav__container">
+                <a href="../../../.." class="md-nav__link">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+                  <span class="md-ellipsis">
+                    Back to index
+                  </span>
+                </a>
+              </div>
+            </div>
+            
+              <div class="md-post__authors md-typeset">
+                
+                  <div class="md-profile md-post__profile">
+                    <span class="md-author md-author--long">
+                      <img src="/assets/me-2025.jpg" alt="Paul A. Maconi, Jr.">
+                    </span>
+                    <span class="md-profile__description">
+                      <strong>
+                        
+                          <a href="https://www.stiglord.com">Paul A. Maconi, Jr.</a>
+                        
+                      </strong>
+                      <br>
+                      Exhausted System Administrator
+                    </span>
+                  </div>
+                
+              </div>
+            
+            <ul class="md-post__meta md-nav__list">
+              <li class="md-nav__item md-nav__item--section">
+                <div class="md-post__title">
+                  <span class="md-ellipsis">
+                    Metadata
+                  </span>
+                </div>
+                <nav class="md-nav">
+                  <ul class="md-nav__list">
+                    <li class="md-nav__item">
+                      <div class="md-nav__link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-1V1m-1 11h-5v5h5z"/></svg>
+                        <time datetime="2025-07-30 00:00:00+00:00" class="md-ellipsis">July 30, 2025</time>
+                      </div>
+                    </li>
+                    
+                    
+                    
+                      
+                      <li class="md-nav__item">
+                        <div class="md-nav__link">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10 10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67-.75 1.23L11 13V7z"/></svg>
+                          <span class="md-ellipsis">
+                            
+                              6 min read
+                            
+                          </span>
+                        </div>
+                      </li>
+                    
+                  </ul>
+                </nav>
+              </li>
+            </ul>
+            
+          </nav>
+          
+        </div>
+      </div>
+    </div>
+    <article class="md-content__inner md-typeset">
+      
+        
+  
+
+
+
+
+<h1 id="rhel-9-v2r5-changes">RHEL 9 V2R5 Changes</h1>
+<p>It's that time again! These are my notes from examining a diff between V2R4 and V2R5. I always write one of these summaries when I get my hands on the new release of the STIG so I know where to spend my time when updating automation content like Ansible Playbooks, Anaconda kickstart files, etc. Unfortunately, there is more fluff than there is substance in this release, and it is riddled with errors. I get the feeling that people rotate in and out of whatever office actually writes the content, and things like consulting the man pages for various features is something that happens as an afterthought, if at all.</p>
+<!-- more -->
+
+<h2 id="added-rules">Added Rules</h2>
+<ul>
+<li>RHEL-09-654096 - New rule to audit any script or executable called by cron as root or any priv user. (Two audit.rules entries for /etc/cron.d/ and /var/spool/cron/)</li>
+</ul>
+<h2 id="removed-rules">Removed Rules</h2>
+<ul>
+<li>RHEL-09-255055 - RHEL 9 SSH daemon must be configured to use system-wide crypto policies</li>
+<li>RHEL-09-255060 - RHEL 9 must implement DOD-approved encryption ciphers to protect the confidentiality of SSH connections</li>
+<li>RHEL-09-653115 - RHEL 9 /etc/audit/auditd.conf file must have 0640 or less permissive to prevent unauthorized access</li>
+<li>RHEL-09-672025 - RHEL 9 must {blah blah blah krb5.config FIPS cypto}</li>
+</ul>
+<h2 id="rule-id-changes-only">Rule ID Changes Only</h2>
+<ul>
+<li>RHEL-09-212010</li>
+<li>RHEL-09-212020</li>
+<li>RHEL-09-231140</li>
+<li>RHEL-09-232103</li>
+<li>RHEL-09-232104</li>
+<li>RHEL-09-232245</li>
+<li>RHEL-09-411040</li>
+<li>RHEL-09-412035</li>
+<li>RHEL-09-611195</li>
+</ul>
+<h2 id="rule-id-and-check-changes">Rule ID and Check Changes</h2>
+<ul>
+<li>RHEL-09-215060 - Adds sudo to check</li>
+<li>RHEL-09-232180 - Updates sample check output to show results for /var/log/messages instead of /var/log</li>
+<li>RHEL-09-232175 - Updates sample check output to show results for /var/log/messages instead of /var/log</li>
+<li>RHEL-09-251035 - Filters previous firewall-cmd output with grep</li>
+<li>RHEL-09-252065 - Adds N/A caveat where libreswan is no longer required to be installed if there is no operational need for it</li>
+<li>RHEL-09-255025 - Updates banner checking in sshd</li>
+<li>RHEL-09-432025 - Check switches to egrep (why) and capitalizes the R in the grep syntax</li>
+<li>RHEL-09-432030 - More greppery</li>
+<li>RHEL-09-611085 - Even more greppery (man grep... man grep!)</li>
+<li>RHEL-09-611160 - Changes check command for cac driver check (typo correction?)</li>
+<li>RHEL-09-651025 - Updates path from /usr/bin/au to /usr/sbin/au</li>
+<li>RHEL-09-653090 - Changes how to find the audit logs (spoiler, the previous method was probably more reliable)</li>
+<li>RHEL-09-653120 - Changes grep to just key on audit_backlog_limit to catch cases where it might be set too low</li>
+<li>RHEL-09-654220 - Changes check output to reflect the /etc/sudoers.d/ folder and changes the audit key from actions to identity</li>
+<li>RHEL-09-672020 - Removes errant <code>&amp;&amp; echo PASS</code> and updates the language regarding the use of crypto subpolicies (presumably AD-SUPPORT and NO-ENFORCE-EMS)</li>
+<li>RHEL-09-215015 - Updates check and fix command output, adds language regarding operational need for FTP</li>
+<li>RHEL-09-651010 - Updates check for determining the aide.conf in use by the system</li>
+</ul>
+<h3 id="auditrules-check-text-changes-that-introduce-errors">Audit.rules Check Text Changes That Introduce Errors</h3>
+<p>These changes create conflicts between the check text and the fix text, and the original syntax given was the correct method according to the man page for audit.rules. In particular, the check text changes the -F accompanying the arch=b32/64 entries to -S, which is reserved for the syscall being audited. DISA didn't change every entry, but they did change a bunch of them. In each case the introduced syntax is wrong and conflicts with the accompanying fix text. The topic is covered in the man pages for audit.rules.</p>
+<ul>
+<li>RHEL-09-654010 - <em>execve</em></li>
+<li>RHEL-09-654015 - <em>chmod, fchmod, and fchmodat</em></li>
+<li>RHEL-09-654020 - <em>chown, fchown, fchownat, and lchown</em></li>
+<li>RHEL-09-654025 - <em>setxattr, fsetxattr, lsetxattr, removexattr, fremovexattr, and lremovexattr</em></li>
+<li>RHEL-09-654065 - <em>rename, unlink, rmdir, renameat, and unlinkat</em></li>
+<li>RHEL-09-654070 - <em>truncate, ftruncate, creat, open, openat, and open_by_handle_at</em></li>
+<li>RHEL-09-654075 - <em>delete_module</em></li>
+<li>RHEL-09-654080 - <em>init_module and finit_module</em></li>
+<li>RHEL-09-654205 - <em>umount</em></li>
+<li>RHEL-09-654210 - <em>umount2</em></li>
+</ul>
+<h2 id="fix-text-changes">Fix Text Changes</h2>
+<ul>
+<li>RHEL-09-231115 - Adds an alternative fix pathway if the SA is not using /etc/fstab to manage this mount point. For most folks, doing it the /etc/fstab way is more direct and easier to understand at a glance</li>
+<li>RHEL-09-232020 - Changes the check command and offers a bulk fix command for remediating many non-compliant files</li>
+<li>RHEL-09-232200 - Changes the check command and offers a bulk fix command for remediating many non-compliant files</li>
+<li>RHEL-09-232205 - Changes the check command and offers a bulk fix command for remediating many non-compliant files</li>
+<li>RHEL-09-652010 - Corrects <code>rsyslogd</code> package name to <code>rsyslog</code></li>
+<li>RHEL-09-215105 - Adds language regarding crypto sub-policies (calling out AD-SUPPORT specifically) and adds instructions for creating and applying a STIG policy submodule</li>
+<li>RHEL-09-251020 - Updates the check output and changes an interface name in the fix example</li>
+<li>RHEL-09-611200 - Adds language for finding modifications to rescue.service, prescribes a systemd drop-in config for the unit file</li>
+<li>RHEL-09-652055 - Changes to hyphenation and check output, fix text removes errant quotation mark</li>
+<li>RHEL-09-653035 - Allows for ISSM/ISSO discretion at specifying stricter free space thresholds</li>
+</ul>
+<h3 id="fix-changes-involving-sysctl-configurations">Fix Changes Involving sysctl Configurations</h3>
+<p>These items add an explanation straight out of the man pages for how sysctl config files work, then add that if any conflicts are found it is a finding, which directly conflicts with the "this is how it works" explanation earlier in the document. Spoiler alert: Files in /etc/sysctl.d/ take precedence, so make your changes there instead of modifying anything out in /lib or anywhere else where you might open a CAT II from RHEL-09-214030.</p>
+<p>It doesn't help that the man page shipped with RHEL is not the full documentation you can find online from places like man7.org. Specifically, these paragraphs would be helpful:</p>
+<pre><code>   Packages should install their configuration files in /usr/lib/
+   (distribution packages) or /usr/local/lib/ (local installs) [1].
+   Files in /etc/ are reserved for the local administrator, who may
+   use this logic to override the configuration files installed by
+   vendor packages.
+
+   It is recommended to prefix all filenames with a two-digit number
+   and a dash to simplify the ordering. It is recommended to use the
+   range 10-40 for configuration files in /usr/ and the range 60-90
+   for configuration files in /etc/ and /run/, to make sure that
+   local and transient configuration files will always take priority
+   over configuration files shipped by the OS vendor.
+
+   If the administrator wants to disable a configuration file
+   supplied by the vendor, the recommended way is to place a symlink
+   to /dev/null in the configuration directory in /etc/, with the
+   same filename as the vendor configuration file. If the vendor
+   configuration file is included in the initrd image, the image has
+   to be regenerated.
+</code></pre>
+<p>Here are the changed items and the prescribed values.</p>
+<ul>
+<li>RHEL-09-213010 - kernel.dmesg_restrict = 1</li>
+<li>RHEL-09-213015 - kernel.perf_event_paranoid = 2</li>
+<li>RHEL-09-213020 - kernel.kexec_load_disabled = 1</li>
+<li>RHEL-09-213025 - kernel.kptr_restrict = 1</li>
+<li>RHEL-09-213030 - fs.protected_hardlinks = 1</li>
+<li>RHEL-09-213035 - fs.protected_symlinks = 1</li>
+<li>RHEL-09-213040 - kernel.core_pattern = |/bin/false</li>
+<li>RHEL-09-213070 - kernel.randomize_va_space = 2</li>
+<li>RHEL-09-213075 - kernel.unprivileged_bpf_disabled = 1</li>
+<li>RHEL-09-213080 - kernel.yama.ptrace_scope = 1</li>
+<li>RHEL-09-213105 - user.max_user_namespaces = 0 (Document exceptions for situations like container hosts with your ISSM/ISSO)</li>
+<li>RHEL-09-251045 - net.core.bpf_jit_harden = 2</li>
+<li>RHEL-09-253010 - net.ipv4.tcp_syncookies = 1</li>
+<li>RHEL-09-253015 - net.ipv4.conf.all.accept_redirects = 0</li>
+<li>RHEL-09-253020 - net.ipv4.conf.all.accept_source_route = 0</li>
+<li>RHEL-09-253025 - net.ipv4.conf.all.log_martians = 1</li>
+<li>RHEL-09-253030 - net.ipv4.conf.default.log_martians = 1</li>
+<li>RHEL-09-253035 - net.ipv4.conf.all.rp_filter = 1</li>
+<li>RHEL-09-253040 - net.ipv4.conf.default.accept_redirects = 0</li>
+<li>RHEL-09-253045 - net.ipv4.conf.default.accept_source_route = 0</li>
+<li>RHEL-09-253050 - net.ipv4.conf.default.rp_filter = 1</li>
+<li>RHEL-09-253055 - net.ipv4.icmp_echo_ignore_broadcasts = 1</li>
+<li>RHEL-09-253060 - net.ipv4.icmp_ignore_bogus_error_responses = 1</li>
+<li>RHEL-09-253065 - net.ipv4.conf.all.send_redirects = 0</li>
+<li>RHEL-09-253075 - net.ipv4.conf.all.forwarding = 0</li>
+<li>RHEL-09-254010 - net.ipv6.conf.all.accept_ra = 0</li>
+<li>RHEL-09-254015 - net.ipv6.conf.all.accept_redirects = 0</li>
+<li>RHEL-09-254020 - net.ipv6.conf.all.accept_source_route = 0</li>
+<li>RHEL-09-254025 - net.ipv6.conf.all.forwarding = 0</li>
+<li>RHEL-09-254030 - net.ipv6.conf.default.accept_ra = 0</li>
+<li>RHEL-09-254035 - net.ipv6.conf.default.accept_redirects = 0</li>
+<li>RHEL-09-254040 - net.ipv6.conf.default.accept_source_route = 0</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+      
+    </article>
+  </div>
+
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": [], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
